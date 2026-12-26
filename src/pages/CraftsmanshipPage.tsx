@@ -18,7 +18,7 @@ const STAGES = [
     title: "Traditional Madurai Goldsmithing",
     detail:
       "From hand-chiseled Nakshi temple motifs to precision diamond micro-setting, every ornament undergoes multi-stage inspection before polishing.",
-    image: "/images/temple-modern.jpg",
+    image: "/images/temple-lakshmi-haram.jpg",
   },
   {
     step: "03",

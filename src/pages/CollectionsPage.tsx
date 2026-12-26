@@ -7,8 +7,10 @@ import {
   PRODUCTS,
   type CategoryId,
   SHOP_INFO,
+  getWhatsAppUrl,
 } from "../data/shopData";
 import { SplitText } from "../components/SplitText";
+import { WhatsAppIcon } from "../components/WhatsAppIcon";
 import { SIGNATURE_EASE } from "../utils/math";
 
 export function CollectionsPage() {
@@ -232,17 +234,28 @@ export function CollectionsPage() {
 
                 <div className="space-y-2.5">
                   <a
+                    href={getWhatsAppUrl(
+                      `Hello S.M. Jewellers, I'm interested in "${selectedProduct.name}" (${selectedProduct.purity}, ${selectedProduct.weightRange}). Could you share today's price and availability?`,
+                    )}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F2DE9A] ps-5 pe-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#1A0307] transition hover:brightness-105"
+                  >
+                    <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                    <span>Enquire on WhatsApp</span>
+                  </a>
+                  <a
                     href={`tel:${SHOP_INFO.phonePrimary.replace(/\s+/g, "")}`}
-                    className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F2DE9A] ps-5 pe-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#1A0307]"
+                    className="flex w-full items-center justify-center gap-2 rounded-full border border-[#D4AF37]/45 bg-[#2F0812] ps-5 pe-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F6E7B8] hover:bg-[#410B19]"
                   >
                     <Phone className="h-4 w-4 shrink-0" strokeWidth={2} absoluteStrokeWidth />
-                    <span>Enquire Rate &amp; Availability</span>
+                    <span>Call Showroom</span>
                   </a>
                   <Link
                     to="/visit"
-                    className="flex w-full items-center justify-center gap-2 rounded-full border border-[#D4AF37]/45 bg-[#2F0812] ps-5 pe-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F6E7B8] hover:bg-[#410B19]"
+                    className="flex w-full items-center justify-center gap-2 rounded-full border border-[#D4AF37]/30 bg-transparent ps-5 pe-6 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[#D8C9B4] hover:border-[#D4AF37]/60 hover:text-[#F6E7B8]"
                   >
-                    <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={2} absoluteStrokeWidth />
+                    <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} absoluteStrokeWidth />
                     <span>Try In-Person at Munichalai Rd</span>
                   </Link>
                 </div>

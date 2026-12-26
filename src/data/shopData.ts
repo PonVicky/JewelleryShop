@@ -47,6 +47,7 @@ export const SHOP_INFO = {
     "No. 164, Munichalai Road, Near New Arun Hospital, Lakshmipuram, Madurai, Tamil Nadu – 625001",
   phonePrimary: "+91 99525 30272",
   phoneSecondary: "+91 452 498 3272",
+  whatsappNumber: "919952530272",
   rating: "4.9",
   reviewSource: "Justdial Verified Showroom",
   hours: "Open Daily: 9:30 AM – 9:00 PM",
@@ -61,6 +62,12 @@ export const SHOP_INFO = {
     "Luxury Showroom Timepieces & Clocks",
   ],
 };
+
+export function getWhatsAppUrl(
+  message = "Hello S.M. Jewellers, I would like to enquire about your jewellery collections.",
+) {
+  return `https://wa.me/${SHOP_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
 
 export const CATEGORIES: { id: CategoryId; label: string }[] = [
   { id: "all", label: "All Collections" },
@@ -81,7 +88,7 @@ export const PRODUCTS: JewelleryProduct[] = [
     purity: "22K 916 BIS Hallmarked",
     weightRange: "48g – 72g",
     priceIndicator: "Made to Order & In-Showroom",
-    image: "/images/temple-modern.jpg",
+    image: "/images/temple-lakshmi-haram.jpg",
     description:
       "Multi-tiered South Indian temple bridal haram adorned with ruby kemp motifs, pearl drops, and antique gold artistry.",
     craftNote: "Traditional Nakshi chiseling by master Madurai goldsmiths",
@@ -246,7 +253,7 @@ export const HERITAGE_CHAPTERS: HeritageChapter[] = [
     description:
       "At S.M. Jewellers on Munichalai Road, purity is non-negotiable. Every gold ornament carries transparent BIS 916 HUID verification and clear caratage billing.",
     highlight: "100% HUID Hallmarked Gold & Transparent Billing",
-    image: "/images/temple-modern.jpg",
+    image: "/images/temple-lakshmi-haram.jpg",
   },
   {
     step: "02",

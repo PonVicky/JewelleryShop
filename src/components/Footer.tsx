@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { MapPin, Phone, Clock, Star, ExternalLink } from "lucide-react";
 import { RoyalCrestLogo } from "./RoyalCrestLogo";
-import { SHOP_INFO } from "../data/shopData";
+import { WhatsAppIcon } from "./WhatsAppIcon";
+import { SHOP_INFO, getWhatsAppUrl } from "../data/shopData";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -108,6 +109,17 @@ export function Footer() {
             <li className="flex items-center gap-2.5">
               <Clock className="h-4 w-4 text-[#D4AF37] shrink-0" strokeWidth={1.5} absoluteStrokeWidth />
               <span className="min-w-0 tabular-nums">{SHOP_INFO.hours}</span>
+            </li>
+            <li className="pt-1">
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] hover:text-[#FFF2C6]"
+              >
+                <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
+                <span>WhatsApp Concierge</span>
+              </a>
             </li>
           </ul>
         </div>

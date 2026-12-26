@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { Link } from "react-router-dom";
-import { ArrowDownRight, MapPin, Star, Sparkles } from "lucide-react";
+import { ArrowDownRight, MapPin, Star } from "lucide-react";
 import { VelvetShaderCanvas } from "./VelvetShaderCanvas";
 import { SplitText } from "./SplitText";
 import { lerp, mapRange, clamp, SIGNATURE_EASE } from "../utils/math";
@@ -13,7 +13,7 @@ import { SHOP_INFO } from "../data/shopData";
  * - Internet-sourced 22K gold necklace & matching drop earrings floating above the velvet
  * - Zero scroll-induced React re-renders & IntersectionObserver-paused RAF
  */
-export function HeroSection() {
+export function HeroSection({ ready = true }: { ready?: boolean }) {
   const heroRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const necklaceRef = useRef<HTMLDivElement>(null);
@@ -148,7 +148,7 @@ export function HeroSection() {
       {/* Top Meta Strip */}
       <motion.div
         initial={{ opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
+        animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
         transition={{ duration: 0.8, ease: SIGNATURE_EASE }}
         className="relative z-10 mx-auto w-full max-w-7xl flex flex-wrap items-center justify-between gap-3"
       >
@@ -213,7 +213,7 @@ export function HeroSection() {
           {/* Main 22K Bridal Gold Necklace */}
           <motion.div
             initial={{ opacity: 0, y: 28, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
+            animate={ready ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 28, scale: 0.94 }}
             transition={{ duration: 1.05, ease: SIGNATURE_EASE }}
             className="relative z-20 flex items-center justify-center"
           >
@@ -234,7 +234,7 @@ export function HeroSection() {
           {/* Left Matching Gold Drop Earring */}
           <motion.div
             initial={{ opacity: 0, x: -24, y: 24 }}
-            animate={{ opacity: 1, x: 0, y: 0 }}
+            animate={ready ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: -24, y: 24 }}
             transition={{ duration: 1.0, delay: 0.18, ease: SIGNATURE_EASE }}
             className="absolute left-3 sm:left-8 md:left-10 bottom-5 sm:bottom-6 z-20"
           >
@@ -251,7 +251,7 @@ export function HeroSection() {
           {/* Right Matching Gold Drop Earring */}
           <motion.div
             initial={{ opacity: 0, x: 24, y: 24 }}
-            animate={{ opacity: 1, x: 0, y: 0 }}
+            animate={ready ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: 24, y: 24 }}
             transition={{ duration: 1.0, delay: 0.24, ease: SIGNATURE_EASE }}
             className="absolute right-3 sm:right-8 md:right-10 bottom-5 sm:bottom-6 z-20"
           >
@@ -274,7 +274,7 @@ export function HeroSection() {
       >
         <motion.div
           initial={{ opacity: 0, scaleX: 0.5 }}
-          animate={{ opacity: 1, scaleX: 1 }}
+          animate={ready ? { opacity: 1, scaleX: 1 } : { opacity: 0, scaleX: 0.5 }}
           transition={{ duration: 0.85, ease: SIGNATURE_EASE }}
           className="mb-3 h-px w-36 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent"
         />
@@ -283,6 +283,7 @@ export function HeroSection() {
           as="h1"
           mode="char"
           immediate
+          ready={ready}
           text="S.M. Jewellers"
           className="font-display uppercase text-3xl min-[400px]:text-4xl sm:text-6xl md:text-7xl font-bold leading-[1.1] tracking-[0.12em] sm:tracking-[0.14em] text-gold-gradient"
         />
@@ -291,6 +292,7 @@ export function HeroSection() {
           as="p"
           mode="word"
           immediate
+          ready={ready}
           delay={0.35}
           stagger={0.07}
           text="Gold | Silver | Diamond"
@@ -299,7 +301,7 @@ export function HeroSection() {
 
         <motion.p
           initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: 0.8, delay: 0.55, ease: SIGNATURE_EASE }}
           className="mt-3 max-w-lg text-xs sm:text-sm text-[#E6DEC8]/85 font-normal leading-relaxed tracking-wide text-pretty"
         >
@@ -309,15 +311,14 @@ export function HeroSection() {
 
         <motion.div
           initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
           transition={{ duration: 0.8, delay: 0.7, ease: SIGNATURE_EASE }}
           className="mt-6 flex flex-wrap items-center justify-center gap-3.5"
         >
           <Link
             to="/collections"
-            className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#C89D28] px-7 py-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#1A0407] shadow-[0_10px_28px_rgba(212,175,55,0.3)] transition hover:scale-[1.03]"
+            className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#C89D28] ps-7 pe-[26px] py-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#1A0407] shadow-[0_10px_28px_rgba(212,175,55,0.3)] transition hover:scale-[1.03]"
           >
-            <Sparkles className="h-4 w-4 shrink-0" strokeWidth={2} absoluteStrokeWidth />
             <span>Explore Collections</span>
             <ArrowDownRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5 rtl:-scale-x-100" strokeWidth={2} absoluteStrokeWidth />
           </Link>

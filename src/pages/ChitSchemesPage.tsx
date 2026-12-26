@@ -3,8 +3,9 @@ import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { Coins, ShieldCheck, CalendarCheck, ArrowRight } from "lucide-react";
 import { SplitText } from "../components/SplitText";
+import { WhatsAppIcon } from "../components/WhatsAppIcon";
 import { SIGNATURE_EASE } from "../utils/math";
-import { SHOP_INFO } from "../data/shopData";
+import { SHOP_INFO, getWhatsAppUrl } from "../data/shopData";
 
 const PRESET_AMOUNTS = [2000, 5000, 10000, 20000, 50000];
 
@@ -139,11 +140,22 @@ export function ChitSchemesPage() {
             </div>
 
             <div className="space-y-2.5">
+              <a
+                href={getWhatsAppUrl(
+                  `Hello S.M. Jewellers, I'd like to enquire about your 11-month Gold Chit Scheme for ₹${monthlyAmount.toLocaleString("en-IN")}/month (estimated maturity ₹${maturityValue.toLocaleString("en-IN")}).`,
+                )}
+                target="_blank"
+                rel="noreferrer"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F2DE9A] ps-6 pe-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#1A0307] transition hover:brightness-105"
+              >
+                <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                <span>Enroll via WhatsApp</span>
+              </a>
               <Link
                 to="/visit"
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F2DE9A] ps-7 pe-[26px] py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#1A0307]"
+                className="flex w-full items-center justify-center gap-2 rounded-full border border-[#D4AF37]/45 bg-[#2B0710]/85 ps-7 pe-[26px] py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#F6E7B8] hover:bg-[#3F0B18]"
               >
-                <span>Enroll at Showroom</span>
+                <span>Visit Showroom to Enroll</span>
                 <ArrowRight className="h-4 w-4 shrink-0 rtl:-scale-x-100" strokeWidth={2} absoluteStrokeWidth />
               </Link>
               <a

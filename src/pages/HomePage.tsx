@@ -41,11 +41,11 @@ const PILLARS = [
   },
 ];
 
-export function HomePage() {
+export function HomePage({ ready = true }: { ready?: boolean }) {
   return (
     <main className="bg-[#180307] text-[#F8F1E4]">
       {/* 1. Flowing Silky Velvet Cloth + Internet-Picked Animated Jewellery */}
-      <HeroSection />
+      <HeroSection ready={ready} />
 
       {/* 2. Purity & Trust Pillars — Rich Dark Burgundy & Antique Gold */}
       <section className="relative border-y border-[#D4AF37]/25 bg-gradient-to-r from-[#22040B] via-[#340813] to-[#22040B] py-16 sm:py-20 px-4 sm:px-8 lg:px-14">

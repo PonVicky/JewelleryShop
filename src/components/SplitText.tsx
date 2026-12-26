@@ -9,6 +9,7 @@ interface SplitTextProps {
   stagger?: number;
   as?: "h1" | "h2" | "h3" | "p" | "span";
   immediate?: boolean;
+  ready?: boolean;
 }
 
 /**
@@ -22,6 +23,7 @@ export function SplitText({
   stagger,
   as = "p",
   immediate = false,
+  ready = true,
 }: SplitTextProps) {
   const Tag = as;
   const step = stagger ?? (mode === "char" ? 0.028 : 0.05);
@@ -46,7 +48,11 @@ export function SplitText({
                   className="inline-block"
                   initial={{ opacity: 0, y: 24, rotateX: 35 }}
                   {...(immediate
-                    ? { animate: { opacity: 1, y: 0, rotateX: 0 } }
+                    ? {
+                        animate: ready
+                          ? { opacity: 1, y: 0, rotateX: 0 }
+                          : { opacity: 0, y: 24, rotateX: 35 },
+                      }
                     : {
                         whileInView: { opacity: 1, y: 0, rotateX: 0 },
                         viewport: { once: true, amount: 0.2 },
@@ -80,7 +86,7 @@ export function SplitText({
             className="inline-block me-[0.26em] last:me-0"
             initial={{ opacity: 0, y: 20 }}
             {...(immediate
-              ? { animate: { opacity: 1, y: 0 } }
+              ? { animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 } }
               : {
                   whileInView: { opacity: 1, y: 0 },
                   viewport: { once: true, amount: 0.2 },

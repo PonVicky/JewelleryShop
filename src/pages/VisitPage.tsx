@@ -2,7 +2,8 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { MapPin, Phone, Clock, Star, CheckCircle2, Send } from "lucide-react";
 import { SplitText } from "../components/SplitText";
-import { SHOP_INFO } from "../data/shopData";
+import { WhatsAppIcon } from "../components/WhatsAppIcon";
+import { SHOP_INFO, getWhatsAppUrl } from "../data/shopData";
 import { SIGNATURE_EASE } from "../utils/math";
 
 export function VisitPage() {
@@ -102,14 +103,25 @@ export function VisitPage() {
                   <Star className="h-4 w-4 shrink-0 fill-[#D4AF37] text-[#D4AF37]" strokeWidth={2} absoluteStrokeWidth />
                   <span className="tabular-nums">{SHOP_INFO.rating} / 5.0 Rated on Justdial</span>
                 </div>
-                <a
-                  href={SHOP_INFO.justdialUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-xs font-semibold text-[#D4AF37] hover:underline"
-                >
-                  View Listing &rarr;
-                </a>
+                <div className="flex items-center gap-4">
+                  <a
+                    href={getWhatsAppUrl()}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#25D366] hover:underline"
+                  >
+                    <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
+                    <span>WhatsApp</span>
+                  </a>
+                  <a
+                    href={SHOP_INFO.justdialUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-xs font-semibold text-[#D4AF37] hover:underline"
+                  >
+                    View Listing &rarr;
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -162,18 +174,31 @@ export function VisitPage() {
                   </a>
                   .
                 </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSubmitted(false);
-                    setName("");
-                    setPhone("");
-                    setNotes("");
-                  }}
-                  className="mt-4 rounded-full border border-[#D4AF37]/45 px-5 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#F6E7B8] hover:bg-[#D4AF37]/15"
-                >
-                  Send Another Enquiry
-                </button>
+                <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href={getWhatsAppUrl(
+                      `Hello S.M. Jewellers, I'd like to book a showroom appointment.\nName: ${name}\nPhone: ${phone}\nInterest: ${interest}${notes.trim() ? `\nNotes: ${notes.trim()}` : ""}`,
+                    )}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#F2DE9A] to-[#C4962C] ps-5 pe-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#1A0307] transition hover:brightness-105"
+                  >
+                    <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                    <span>Send via WhatsApp</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setName("");
+                      setPhone("");
+                      setNotes("");
+                    }}
+                    className="rounded-full border border-[#D4AF37]/45 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F6E7B8] hover:bg-[#D4AF37]/15"
+                  >
+                    Send Another Enquiry
+                  </button>
+                </div>
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="mt-7 space-y-5">

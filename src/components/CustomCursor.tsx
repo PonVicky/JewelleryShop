@@ -1,20 +1,43 @@
 import { useEffect, useRef, useState } from "react";
 import { lerp, mapRange, clamp } from "../utils/math";
 
+function canShowCustomCursor() {
+  if (typeof window === "undefined") return false;
+  return (
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    window.matchMedia("(min-width: 1024px)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 /**
  * Luxury Gold Cursor Follower using lerp inside requestAnimationFrame (Items 7 & 8).
- * Automatically hides on coarse/touch pointers and respects prefers-reduced-motion.
+ * Disabled on mobile, tablets, touch devices, and prefers-reduced-motion.
  */
 export function CustomCursor() {
   const ringRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
-  const [enabled] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return (
-      window.matchMedia("(pointer: fine)").matches &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    );
-  });
+  const [enabled, setEnabled] = useState(canShowCustomCursor);
+
+  useEffect(() => {
+    const hoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const desktopQuery = window.matchMedia("(min-width: 1024px)");
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const updateEnabled = () => {
+      setEnabled(canShowCustomCursor());
+    };
+
+    hoverQuery.addEventListener("change", updateEnabled);
+    desktopQuery.addEventListener("change", updateEnabled);
+    motionQuery.addEventListener("change", updateEnabled);
+
+    return () => {
+      hoverQuery.removeEventListener("change", updateEnabled);
+      desktopQuery.removeEventListener("change", updateEnabled);
+      motionQuery.removeEventListener("change", updateEnabled);
+    };
+  }, []);
 
   useEffect(() => {
     if (!enabled) return;
@@ -30,13 +53,22 @@ export function CustomCursor() {
     let visible = false;
     let rafId = 0;
 
-    const handleMove = (e: MouseEvent) => {
+    const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") {
+        visible = false;
+        return;
+      }
       targetX = e.clientX;
       targetY = e.clientY;
       visible = true;
     };
 
-    const handleOver = (e: MouseEvent) => {
+    const handleTouchStart = () => {
+      visible = false;
+    };
+
+    const handleOver = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       const target = e.target as HTMLElement | null;
       if (!target) return;
       const interactive = target.closest("a, button, [data-cursor='hover'], input, select, textarea");
@@ -73,15 +105,17 @@ export function CustomCursor() {
       rafId = requestAnimationFrame(tick);
     };
 
-    window.addEventListener("mousemove", handleMove, { passive: true });
-    window.addEventListener("mouseover", handleOver, { passive: true });
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("pointerover", handleOver, { passive: true });
+    window.addEventListener("touchstart", handleTouchStart, { passive: true });
     document.addEventListener("mouseleave", handleLeave);
     rafId = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(rafId);
-      window.removeEventListener("mousemove", handleMove);
-      window.removeEventListener("mouseover", handleOver);
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerover", handleOver);
+      window.removeEventListener("touchstart", handleTouchStart);
       document.removeEventListener("mouseleave", handleLeave);
     };
   }, [enabled]);
@@ -89,7 +123,7 @@ export function CustomCursor() {
   if (!enabled) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[90]">
+    <div className="pointer-events-none fixed inset-0 z-[90] hidden lg:block">
       <div
         ref={ringRef}
         className="fixed top-0 left-0 h-8 w-8 rounded-full border border-[#D4AF37]/60 bg-[#D4AF37]/[0.04] opacity-0 transition-opacity duration-300 will-change-transform"
