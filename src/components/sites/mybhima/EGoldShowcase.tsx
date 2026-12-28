@@ -2,17 +2,18 @@
 
 import { useState } from "react";
 import { CalendarCheck, Coins, ShieldCheck } from "lucide-react";
-import { SM_SHOP_INFO, getWhatsAppUrl } from "@/data/sm";
+import { buildWhatsAppUrl } from "@/lib/storeShared";
+import { useStore } from "@/components/sites/sm/StoreContext";
 import { SectionHeading } from "./SectionHeading";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
-const PRESET_AMOUNTS = [2000, 5000, 10000, 20000, 50000];
-
 export function EGoldShowcase() {
-  const [monthlyAmount, setMonthlyAmount] = useState(5000);
-  const months = 11;
+  const { chit, shopInfo } = useStore();
+  const presets = chit.presets.length > 0 ? chit.presets : [2000, 5000, 10000, 20000, 50000];
+  const [monthlyAmount, setMonthlyAmount] = useState(presets[1] ?? presets[0] ?? 5000);
+  const months = chit.durationMonths;
   const totalDeposited = monthlyAmount * months;
-  const bonusBenefit = Math.round(monthlyAmount * 0.75);
+  const bonusBenefit = Math.round(monthlyAmount * (chit.bonusPercent / 100));
   const maturityValue = totalDeposited + bonusBenefit;
 
   return (
@@ -56,7 +57,7 @@ export function EGoldShowcase() {
               />
 
               <div className="mt-4 flex flex-wrap gap-2.5">
-                {PRESET_AMOUNTS.map((amt) => (
+                {presets.map((amt) => (
                   <button
                     key={amt}
                     type="button"
@@ -79,7 +80,7 @@ export function EGoldShowcase() {
                   Duration
                 </p>
                 <p className="mt-1 font-sans text-[22px] font-semibold text-[#241916]">
-                  11 Months
+                  {months} Months
                 </p>
               </div>
               <div className="rounded-2xl border border-[#EFE5D7] bg-[#FBF8F3] p-4">
@@ -109,7 +110,7 @@ export function EGoldShowcase() {
           <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl bg-[#3A0B16] p-6 sm:p-8 text-[#FAF5EC] space-y-6">
             <div className="space-y-4">
               <h3 className="font-libre text-[22px] font-bold text-[#FFF9EE] leading-snug">
-                Why Enroll at {SM_SHOP_INFO.name}?
+                Why Enroll at {shopInfo.name}?
               </h3>
               <ul className="space-y-3.5 text-[13.5px] text-[#F2E7D8]/90 leading-relaxed">
                 <li className="flex items-start gap-3">
@@ -129,8 +130,9 @@ export function EGoldShowcase() {
 
             <div className="space-y-3">
               <a
-                href={getWhatsAppUrl(
-                  `Hello S.M. Jewellers, I'd like to enquire about your 11-month Gold Chit Scheme for ₹${monthlyAmount.toLocaleString(
+                href={buildWhatsAppUrl(
+                  shopInfo,
+                  `Hello ${shopInfo.name}, I'd like to enquire about your ${months}-month Gold Chit Scheme for ₹${monthlyAmount.toLocaleString(
                     "en-IN"
                   )}/month (estimated value ₹${maturityValue.toLocaleString("en-IN")}).`
                 )}
@@ -142,10 +144,10 @@ export function EGoldShowcase() {
                 <span>Enroll via WhatsApp</span>
               </a>
               <a
-                href={`tel:${SM_SHOP_INFO.phonePrimary.replace(/\s+/g, "")}`}
+                href={`tel:${shopInfo.phonePrimary.replace(/\s+/g, "")}`}
                 className="block w-full rounded-full border border-[#C69B3A]/60 py-2.5 text-center text-[12.5px] font-semibold text-[#F2DE9A] hover:bg-white/10 transition"
               >
-                Call {SM_SHOP_INFO.phonePrimary} for Brochure
+                Call {shopInfo.phonePrimary} for Brochure
               </a>
             </div>
           </div>

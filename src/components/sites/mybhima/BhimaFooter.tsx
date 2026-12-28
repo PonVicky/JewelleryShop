@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import {
   ChevronDown,
@@ -10,7 +11,8 @@ import {
   Phone,
   Star,
 } from "lucide-react";
-import { SM_SHOP_INFO, getWhatsAppUrl } from "@/data/sm";
+import { buildWhatsAppUrl } from "@/lib/storeShared";
+import { useStore } from "@/components/sites/sm/StoreContext";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const QUICK_LINKS = [
@@ -22,17 +24,18 @@ const QUICK_LINKS = [
   { label: "Pure Silverware & Pooja", href: "/gallery?category=silverware" },
 ];
 
-const HELP_LINKS = [
-  { label: "916 HUID Assurance", href: "/#collections-section" },
-  { label: "Customer Reviews", href: "/#reviews-section" },
-  { label: "11-Month Chit Plans", href: "/#chit-schemes" },
-  { label: "Book Bridal Viewing", href: getWhatsAppUrl("Hello S.M. Jewellers, I would like to book a private bridal viewing.") },
-  { label: "Justdial Listing (4.9★)", href: SM_SHOP_INFO.justdialUrl },
-  { label: "WhatsApp Concierge", href: getWhatsAppUrl() },
-];
-
 export function BhimaFooter() {
+  const { shopInfo } = useStore();
   const [openAcc, setOpenAcc] = useState<string | null>(null);
+
+  const helpLinks = [
+    { label: "916 HUID Assurance", href: "/#collections-section" },
+    { label: "Customer Reviews", href: "/#reviews-section" },
+    { label: "11-Month Chit Plans", href: "/#chit-schemes" },
+    { label: "Book Bridal Viewing", href: buildWhatsAppUrl(shopInfo, `Hello ${shopInfo.name}, I would like to book a private bridal viewing.`) },
+    { label: `Justdial Listing (${shopInfo.rating}★)`, href: shopInfo.justdialUrl },
+    { label: "WhatsApp Concierge", href: buildWhatsAppUrl(shopInfo) },
+  ];
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -60,19 +63,19 @@ export function BhimaFooter() {
               </p>
 
               <a
-                href={SM_SHOP_INFO.justdialUrl}
+                href={shopInfo.justdialUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-[#E6D3A7] bg-[#FBF8F3] px-3.5 py-1.5 text-[12px] font-semibold text-[#3A0B16] transition hover:border-[#C69B3A]"
               >
                 <Star className="h-3.5 w-3.5 fill-[#C69B3A] text-[#C69B3A]" />
-                <span>{SM_SHOP_INFO.rating} / 5 Rated on Justdial</span>
+                <span>{shopInfo.rating} / 5 Rated on Justdial</span>
                 <ExternalLink className="h-3 w-3 text-[#B8882D]" />
               </a>
 
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <a
-                  href={getWhatsAppUrl()}
+                  href={buildWhatsAppUrl(shopInfo)}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#1ea952]"
@@ -81,7 +84,7 @@ export function BhimaFooter() {
                   <span>Chat on WhatsApp</span>
                 </a>
                 <a
-                  href={`tel:${SM_SHOP_INFO.phonePrimary.replace(/\s+/g, "")}`}
+                  href={`tel:${shopInfo.phonePrimary.replace(/\s+/g, "")}`}
                   className="inline-flex items-center gap-2 rounded-full border border-[#3A0B16] px-4 py-2.5 text-[13px] font-semibold text-[#3A0B16] transition hover:bg-[#F4ECE0]"
                 >
                   <Phone className="h-3.5 w-3.5" />
@@ -142,7 +145,7 @@ export function BhimaFooter() {
                     openAcc === "help" ? "block" : "hidden sm:block"
                   }`}
                 >
-                  {HELP_LINKS.map((link) => (
+                  {helpLinks.map((link) => (
                     <li key={link.label}>
                       <a
                         href={link.href}
@@ -166,29 +169,29 @@ export function BhimaFooter() {
               <div className="space-y-2 text-[13px] text-[#6B5B4E]">
                 <div className="flex items-start gap-2.5">
                   <MapPin className="h-4 w-4 text-[#B8882D] shrink-0 mt-0.5" />
-                  <p className="leading-relaxed">{SM_SHOP_INFO.address}</p>
+                  <p className="leading-relaxed">{shopInfo.address}</p>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Phone className="h-4 w-4 text-[#B8882D] shrink-0" />
                   <p>
                     <a
-                      href={`tel:${SM_SHOP_INFO.phonePrimary.replace(/\s+/g, "")}`}
+                      href={`tel:${shopInfo.phonePrimary.replace(/\s+/g, "")}`}
                       className="font-medium text-[#241916] hover:text-[#3A0B16]"
                     >
-                      {SM_SHOP_INFO.phonePrimary}
+                      {shopInfo.phonePrimary}
                     </a>{" "}
                     /{" "}
                     <a
-                      href={`tel:${SM_SHOP_INFO.phoneSecondary.replace(/\s+/g, "")}`}
+                      href={`tel:${shopInfo.phoneSecondary.replace(/\s+/g, "")}`}
                       className="hover:text-[#3A0B16]"
                     >
-                      {SM_SHOP_INFO.phoneSecondary}
+                      {shopInfo.phoneSecondary}
                     </a>
                   </p>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Clock className="h-4 w-4 text-[#B8882D] shrink-0" />
-                  <span>{SM_SHOP_INFO.hours}</span>
+                  <span>{shopInfo.hours}</span>
                 </div>
               </div>
               <div className="overflow-hidden rounded-2xl border border-[#E5D8C8] h-36 bg-[#F4ECE0]">
@@ -214,20 +217,24 @@ export function BhimaFooter() {
             <span className="opacity-50">•</span>
             <span>Diamond</span>
             <span className="opacity-50">•</span>
-            <span>{SM_SHOP_INFO.locationShort}</span>
+            <span>{shopInfo.locationShort}</span>
+            <span className="opacity-50">•</span>
+            <Link href="/admin" className="underline/50 hover:text-white transition">
+              Admin
+            </Link>
           </div>
           <p className="text-[#FAF5EC]/85">
-            © 2026 S.M. Jewellers, Madurai. All Rights Reserved.
+            © 2026 {shopInfo.name}, Madurai. All Rights Reserved.
           </p>
         </div>
       </div>
 
       {/* Floating WhatsApp Button */}
       <a
-        href={getWhatsAppUrl()}
+        href={buildWhatsAppUrl(shopInfo)}
         target="_blank"
         rel="noreferrer"
-        aria-label="Chat on WhatsApp with S.M. Jewellers"
+        aria-label={`Chat on WhatsApp with ${shopInfo.name}`}
         className="fixed bottom-20 right-5 z-[85] inline-flex items-center gap-2 rounded-full border border-[#C69B3A]/70 bg-[#3A0B16] p-3 sm:pl-4 sm:pr-5 sm:py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F2DE9A] shadow-[0_12px_32px_rgba(38,6,14,0.4)] transition hover:scale-[1.04] hover:bg-[#26060E]"
       >
         <WhatsAppIcon className="h-5 w-5 sm:h-4 sm:w-4 shrink-0 text-[#25D366]" />

@@ -1,3 +1,5 @@
+import { readStore } from "@/lib/store";
+import { StoreProvider } from "@/components/sites/sm/StoreContext";
 import { CartProvider } from "@/components/sites/mybhima/CartContext";
 import { BhimaHeader } from "@/components/sites/mybhima/BhimaHeader";
 import { HeroCarousel } from "@/components/sites/mybhima/HeroCarousel";
@@ -10,23 +12,29 @@ import { CraftsmanshipAndTrust } from "@/components/sites/mybhima/CraftsmanshipA
 import { BhimaFooter } from "@/components/sites/mybhima/BhimaFooter";
 import { ProductQuickViewAndBag } from "@/components/sites/mybhima/ProductQuickView";
 
+export const dynamic = "force-dynamic";
+
 export default function Home() {
+  const store = readStore();
+
   return (
-    <CartProvider>
-      <div className="min-h-screen flex flex-col bg-[#FBF8F3] text-[#241916]">
-        <BhimaHeader />
-        <main className="flex-1">
-          <HeroCarousel />
-          <LalithaaCollectionsStrip />
-          <DiscoverAndCategory />
-          <FilterableShowcase />
-          <EGoldShowcase />
-          <CustomerLoveBook />
-          <CraftsmanshipAndTrust />
-        </main>
-        <BhimaFooter />
-        <ProductQuickViewAndBag />
-      </div>
-    </CartProvider>
+    <StoreProvider initialStore={store}>
+      <CartProvider>
+        <div className="min-h-screen flex flex-col bg-[#FBF8F3] text-[#241916]">
+          <BhimaHeader />
+          <main className="flex-1">
+            <HeroCarousel />
+            <LalithaaCollectionsStrip />
+            <DiscoverAndCategory />
+            <FilterableShowcase />
+            <EGoldShowcase />
+            <CustomerLoveBook />
+            <CraftsmanshipAndTrust />
+          </main>
+          <BhimaFooter />
+          <ProductQuickViewAndBag />
+        </div>
+      </CartProvider>
+    </StoreProvider>
   );
 }

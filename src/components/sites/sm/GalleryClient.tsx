@@ -12,13 +12,12 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { formatINR } from "@/data/mybhima";
+import { buildWhatsAppUrl, computeStoreProduct, formatINR } from "@/lib/storeShared";
 import {
-  ALL_GALLERY_ITEMS,
   GALLERY_CATEGORIES,
   type GalleryCategorySlug,
 } from "@/data/sm/gallery";
-import { SM_SHOP_INFO, getWhatsAppUrl } from "@/data/sm";
+import { useStore } from "@/components/sites/sm/StoreContext";
 import { useCart } from "@/components/sites/mybhima/CartContext";
 import { WhatsAppIcon } from "@/components/sites/mybhima/WhatsAppIcon";
 
@@ -28,7 +27,13 @@ type MetalFilter = "all" | "gold" | "diamond" | "silver";
 export function GalleryClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { products, rates, shopInfo } = useStore();
   const { openProduct } = useCart();
+
+  const liveItems = useMemo(
+    () => products.map((p) => computeStoreProduct(p, rates)),
+    [products, rates]
+  );
 
   const paramCat = (searchParams.get("category") || "all") as GalleryCategorySlug;
   const activeCategory: GalleryCategorySlug = GALLERY_CATEGORIES.some(
@@ -51,7 +56,7 @@ export function GalleryClient() {
 
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    const list = ALL_GALLERY_ITEMS.filter((item) => {
+    const list = liveItems.filter((item) => {
       if (activeCategory !== "all" && item.galleryCategory !== activeCategory) {
         return false;
       }
@@ -72,7 +77,7 @@ export function GalleryClient() {
       return [...list].sort((a, b) => b.finalPrice - a.finalPrice);
     }
     return list;
-  }, [activeCategory, metalFilter, searchQuery, sortMode]);
+  }, [liveItems, activeCategory, metalFilter, searchQuery, sortMode]);
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -114,7 +119,7 @@ export function GalleryClient() {
         <div className="relative z-10 mx-auto max-w-[1340px] flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E6C775]">
-              {SM_SHOP_INFO.name} · {SM_SHOP_INFO.locationShort}
+              {shopInfo.name} · {shopInfo.locationShort}
             </p>
             <h1 className="mt-2 font-libre text-[30px] sm:text-[42px] lg:text-[48px] font-normal tracking-[0.03em] text-[#FFF9EE] leading-tight">
               {activeCategory === "all"
@@ -127,7 +132,7 @@ export function GalleryClient() {
           </div>
           <div className="inline-flex items-center gap-3 rounded-full border border-[#C69B3A]/45 bg-[#3A0B16]/75 px-5 py-2.5 text-[13px] font-medium text-[#F2DE9A] backdrop-blur-sm w-fit">
             <span className="font-semibold text-white">{filteredItems.length}</span>
-            <span>of {ALL_GALLERY_ITEMS.length} designs shown</span>
+            <span>of {liveItems.length} designs shown</span>
           </div>
         </div>
       </section>
@@ -141,8 +146,8 @@ export function GalleryClient() {
               const active = cat.slug === activeCategory;
               const count =
                 cat.slug === "all"
-                  ? ALL_GALLERY_ITEMS.length
-                  : ALL_GALLERY_ITEMS.filter((i) => i.galleryCategory === cat.slug)
+                  ? liveItems.length
+                  : liveItems.filter((i) => i.galleryCategory === cat.slug)
                       .length;
               return (
                 <button
@@ -328,8 +333,9 @@ export function GalleryClient() {
                         Details
                       </button>
                       <a
-                        href={getWhatsAppUrl(
-                          `Hello S.M. Jewellers, I'd like to enquire about *${item.name}* (${item.sku}, ${item.purity}, Est. ${formatINR(item.finalPrice)}).`
+                        href={buildWhatsAppUrl(
+                          shopInfo,
+                          `Hello ${shopInfo.name}, I'd like to enquire about *${item.name}* (${item.sku}, ${item.purity}, Est. ${formatINR(item.finalPrice)}).`
                         )}
                         target="_blank"
                         rel="noreferrer"
@@ -446,8 +452,9 @@ export function GalleryClient() {
 
               <div className="mt-6 flex flex-col gap-2.5">
                 <a
-                  href={getWhatsAppUrl(
-                    `Hello S.M. Jewellers, I'd like to enquire about *${lightboxItem.name}* (${lightboxItem.sku}, ${lightboxItem.purity}, Est. ${formatINR(lightboxItem.finalPrice)}).`
+                  href={buildWhatsAppUrl(
+                    shopInfo,
+                    `Hello ${shopInfo.name}, I'd like to enquire about *${lightboxItem.name}* (${lightboxItem.sku}, ${lightboxItem.purity}, Est. ${formatINR(lightboxItem.finalPrice)}).`
                   )}
                   target="_blank"
                   rel="noreferrer"

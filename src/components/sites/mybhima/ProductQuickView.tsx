@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import { Phone, ShieldCheck, X } from "lucide-react";
-import { formatINR } from "@/data/mybhima";
-import { SM_SHOP_INFO, getWhatsAppUrl } from "@/data/sm";
+import { buildWhatsAppUrl, formatINR } from "@/lib/storeShared";
+import { useStore } from "@/components/sites/sm/StoreContext";
 import { useCart } from "./CartContext";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export function ProductQuickViewAndBag() {
+  const { shopInfo } = useStore();
   const { selectedProduct, closeProduct } = useCart();
 
   if (!selectedProduct) return null;
@@ -115,8 +116,9 @@ export function ProductQuickViewAndBag() {
 
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
               <a
-                href={getWhatsAppUrl(
-                  `Hello S.M. Jewellers, I would like to enquire about:\n*${selectedProduct.name}* (${selectedProduct.sku})\nPurity: ${selectedProduct.purity}\nEst. Price: ${formatINR(selectedProduct.finalPrice)}`
+                href={buildWhatsAppUrl(
+                  shopInfo,
+                  `Hello ${shopInfo.name}, I would like to enquire about:\n*${selectedProduct.name}* (${selectedProduct.sku})\nPurity: ${selectedProduct.purity}\nEst. Price: ${formatINR(selectedProduct.finalPrice)}`
                 )}
                 target="_blank"
                 rel="noreferrer"
@@ -126,7 +128,7 @@ export function ProductQuickViewAndBag() {
                 Enquire on WhatsApp
               </a>
               <a
-                href={`tel:${SM_SHOP_INFO.phonePrimary.replace(/\s+/g, "")}`}
+                href={`tel:${shopInfo.phonePrimary.replace(/\s+/g, "")}`}
                 className="flex items-center justify-center gap-2 rounded-xl border border-[#3A0B16] px-5 py-3 text-sm font-semibold text-[#3A0B16] transition hover:bg-[#F4ECE0]"
               >
                 <Phone className="h-4 w-4" />
@@ -136,7 +138,7 @@ export function ProductQuickViewAndBag() {
 
             <div className="mt-4 flex items-center gap-2 text-[11px] text-[#6B5B4E]">
               <ShieldCheck className="h-4 w-4 text-[#B8882D] shrink-0" />
-              <span>916 BIS HUID Hallmarked · {SM_SHOP_INFO.locationShort}</span>
+              <span>916 BIS HUID Hallmarked · {shopInfo.locationShort}</span>
             </div>
           </div>
         </div>

@@ -4,30 +4,35 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { formatINR } from "@/data/mybhima";
-import { SM_PRODUCTS, getWhatsAppUrl } from "@/data/sm";
-import { ALL_GALLERY_ITEMS } from "@/data/sm/gallery";
+import { buildWhatsAppUrl, computeStoreProduct, formatINR } from "@/lib/storeShared";
+import { useStore } from "@/components/sites/sm/StoreContext";
 import { SectionHeading } from "./SectionHeading";
 import { useCart } from "./CartContext";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const FILTER_TABS = [
   { id: "all", label: "All Designs" },
-  { id: "gold-necklaces", label: "Bridal & Temple" },
-  { id: "earrings", label: "Earrings" },
+  { id: "haarams", label: "Haarams" },
+  { id: "necklaces", label: "Necklaces" },
+  { id: "drops", label: "Drops" },
   { id: "bangles", label: "Bangles" },
-  { id: "diamonds", label: "Diamonds" },
+  { id: "rings", label: "Rings" },
   { id: "silverware", label: "Silverware" },
 ];
 
 export function FilterableShowcase() {
+  const { products, rates, shopInfo } = useStore();
   const { openProduct } = useCart();
   const [activeTabId, setActiveTabId] = useState("all");
 
+  const priced = products.map((p) => computeStoreProduct(p, rates));
   const visibleProducts =
     activeTabId === "all"
-      ? SM_PRODUCTS.slice(0, 9)
-      : SM_PRODUCTS.filter((p) => p.categoryKey === activeTabId);
+      ? (priced.filter((p) => p.featured).length > 0
+          ? priced.filter((p) => p.featured)
+          : priced
+        ).slice(0, 9)
+      : priced.filter((p) => p.galleryCategory === activeTabId).slice(0, 9);
 
   return (
     <section
@@ -96,7 +101,7 @@ export function FilterableShowcase() {
 
             <div className="flex flex-1 flex-col p-5">
               <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B8882D]">
-                {product.categoryLabel}
+                {product.galleryCategoryLabel}
               </p>
               <button
                 type="button"
@@ -130,8 +135,9 @@ export function FilterableShowcase() {
                     Details
                   </button>
                   <a
-                    href={getWhatsAppUrl(
-                      `Hello S.M. Jewellers, I'd like to enquire about *${product.name}* (${product.purity}, ${product.weightRange}).`
+                    href={buildWhatsAppUrl(
+                      shopInfo,
+                      `Hello ${shopInfo.name}, I'd like to enquire about *${product.name}* (${product.purity}, ${product.weightRange}).`
                     )}
                     target="_blank"
                     rel="noreferrer"
@@ -152,7 +158,7 @@ export function FilterableShowcase() {
           href="/gallery"
           className="inline-flex items-center gap-2 rounded-full border border-[#3A0B16] bg-white px-7 py-3 text-[13.5px] font-semibold text-[#3A0B16] shadow-sm transition hover:bg-[#3A0B16] hover:text-[#F2DE9A]"
         >
-          <span>View All {ALL_GALLERY_ITEMS.length} Pieces in Gallery</span>
+          <span>View All {products.length} Pieces in Gallery</span>
           <ArrowRight className="h-4 w-4" />
         </Link>
       </div>

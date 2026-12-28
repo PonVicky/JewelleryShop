@@ -3,78 +3,29 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { SM_SHOP_INFO, getWhatsAppUrl } from "@/data/sm";
+import { buildWhatsAppUrl } from "@/lib/storeShared";
+import { useStore } from "@/components/sites/sm/StoreContext";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
-interface SMHeroSlide {
-  id: string;
-  eyebrow: string;
-  title: string;
-  subtitle: string;
-  ctaText: string;
-  image: string;
-  href: string;
-}
-
-const SM_HERO_SLIDES: SMHeroSlide[] = [
-  {
-    id: "temple-bridal",
-    eyebrow: "Madurai Heritage · 916 BIS Hallmarked",
-    title: "Timeless Temple Bridal Heirlooms",
-    subtitle:
-      "Hand-crafted Lakshmi Harams, Kemp bridal sets, and antique gold artistry curated on Munichalai Road.",
-    ctaText: "Explore Collections",
-    image: "/sites/sm/images/temple-lakshmi-haram.jpg",
-    href: "#collections-section",
-  },
-  {
-    id: "kundan-choker",
-    eyebrow: "Bridal Exclusive · Hand-Foiled Polki",
-    title: "Royal Kundan & Emerald Craft",
-    subtitle:
-      "Statement bridal chokers with uncut polki stones and pearl borders, tailored for unforgettable celebrations.",
-    ctaText: "View Bridal Range",
-    image: "/sites/sm/images/temple-haram.jpg",
-    href: "#collections-section",
-  },
-  {
-    id: "certified-diamonds",
-    eyebrow: "IGI Certified · VVS-EF Clarity",
-    title: "Brilliance Made to Last Forever",
-    subtitle:
-      "Discover solitaire halo rings, diamond bracelets, and everyday fine gold crafted with laser-inscribed purity.",
-    ctaText: "Browse Diamonds",
-    image: "/sites/sm/images/ring.jpg",
-    href: "#collections-section",
-  },
-  {
-    id: "silver-pooja",
-    eyebrow: "925 & 999 Pure Silverware",
-    title: "Sacred Silver for Auspicious Homes",
-    subtitle:
-      "Ceremonial pooja thalis, lamps, and sterling silver gifting ensembles presented in bespoke showroom boxes.",
-    ctaText: "Explore Silverware",
-    image: "/sites/sm/images/silver-pooja.jpg",
-    href: "#collections-section",
-  },
-];
-
 export function HeroCarousel() {
+  const { heroSlides, shopInfo } = useStore();
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const total = heroSlides.length;
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || total === 0) return;
     const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % SM_HERO_SLIDES.length);
+      setActiveIndex((prev) => (prev + 1) % total);
     }, 5500);
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, [paused, total]);
 
-  const total = SM_HERO_SLIDES.length;
-  const active = SM_HERO_SLIDES[activeIndex];
-  const prevSlide = SM_HERO_SLIDES[(activeIndex - 1 + total) % total];
-  const nextSlide = SM_HERO_SLIDES[(activeIndex + 1) % total];
+  if (total === 0) return null;
+  const safeIndex = activeIndex % total;
+  const active = heroSlides[safeIndex];
+  const prevSlide = heroSlides[(safeIndex - 1 + total) % total];
+  const nextSlide = heroSlides[(safeIndex + 1) % total];
 
   return (
     <section
@@ -126,7 +77,7 @@ export function HeroCarousel() {
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
-                href={getWhatsAppUrl(`Hello S.M. Jewellers, I'd like to enquire about ${active.title}.`)}
+                href={buildWhatsAppUrl(shopInfo, `Hello ${shopInfo.name}, I'd like to enquire about ${active.title}.`)}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-5 py-3 text-[13px] sm:text-[14px] font-medium text-white backdrop-blur-sm transition hover:bg-white/20"
@@ -136,7 +87,7 @@ export function HeroCarousel() {
               </a>
             </div>
             <p className="mt-6 text-[11px] uppercase tracking-[0.18em] text-[#E6D3A7]/80">
-              {SM_SHOP_INFO.name} · {SM_SHOP_INFO.locationShort}
+              {shopInfo.name} · {shopInfo.locationShort}
             </p>
           </div>
         </div>
@@ -155,16 +106,16 @@ export function HeroCarousel() {
 
       {/* Pagination Bars */}
       <div className="mt-4 flex items-center justify-center gap-2" role="tablist" aria-label="Hero slides">
-        {SM_HERO_SLIDES.map((slide, idx) => (
+        {heroSlides.map((slide, idx) => (
           <button
             key={slide.id}
             type="button"
             role="tab"
-            aria-selected={idx === activeIndex}
+            aria-selected={idx === safeIndex}
             aria-label={`Go to slide ${idx + 1}: ${slide.title}`}
             onClick={() => setActiveIndex(idx)}
             className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-              idx === activeIndex
+              idx === safeIndex
                 ? "w-8 bg-[#3A0B16]"
                 : "w-2 bg-[#D6C3A0] hover:bg-[#B8882D]"
             }`}

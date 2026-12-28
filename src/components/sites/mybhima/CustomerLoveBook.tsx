@@ -10,10 +10,10 @@ import {
   Sparkles,
   Star,
 } from "lucide-react";
-import { SM_REVIEWS, SM_SHOP_INFO } from "@/data/sm";
+import { useStore } from "@/components/sites/sm/StoreContext";
 
 export function CustomerLoveBook() {
-  const reviews = SM_REVIEWS;
+  const { reviews, shopInfo } = useStore();
   const [spread, setSpread] = useState(1);
 
   useEffect(() => {
@@ -41,11 +41,11 @@ export function CustomerLoveBook() {
             className="mt-2.5 text-[15px] italic text-[#8A7152]"
             style={{ fontFamily: "Georgia, serif" }}
           >
-            {SM_SHOP_INFO.rating} / 5 Rated · {SM_SHOP_INFO.locationShort}
+            {shopInfo.rating} / 5 Rated · {shopInfo.locationShort}
           </p>
           <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#D6C3A0] bg-white px-4 py-1.5 text-[12px] font-medium text-[#3A0B16] shadow-sm">
             <Sparkles className="h-3.5 w-3.5 text-[#B8882D]" />
-            <span>{SM_SHOP_INFO.reviewSource}</span>
+            <span>{shopInfo.reviewSource}</span>
           </div>
         </div>
 
@@ -74,7 +74,7 @@ export function CustomerLoveBook() {
                     className="h-14 w-auto object-contain mb-4"
                   />
                   <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B8882D]">
-                    {SM_SHOP_INFO.locationShort}
+                    {shopInfo.locationShort}
                   </p>
                   <h3 className="font-kaisei mt-2 text-[30px] font-medium text-[#3A0B16]">
                     Customer Love
@@ -190,12 +190,12 @@ export function CustomerLoveBook() {
         <div className="mt-7 flex items-center justify-center gap-2 text-[13px] font-medium text-[#6B5B4E]">
           <ShieldCheck className="h-4 w-4 text-[#B8882D]" />
           <a
-            href={SM_SHOP_INFO.justdialUrl}
+            href={shopInfo.justdialUrl}
             target="_blank"
             rel="noreferrer"
             className="hover:text-[#3A0B16] hover:underline transition"
           >
-            {SM_SHOP_INFO.rating} / 5 Rated on Justdial · {SM_SHOP_INFO.locationShort}
+            {shopInfo.rating} / 5 Rated on Justdial · {shopInfo.locationShort}
           </a>
         </div>
       </div>

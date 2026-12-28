@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, Search, X } from "lucide-react";
-import { METAL_RATES, formatINR } from "@/data/mybhima";
-import { SM_PRODUCTS, SM_SHOP_INFO } from "@/data/sm";
+import { computeStoreProduct, formatINR } from "@/lib/storeShared";
+import { useStore } from "@/components/sites/sm/StoreContext";
 import { useCart } from "./CartContext";
 
 const POPULAR_SEARCHES = [
@@ -30,29 +30,33 @@ const NAV_LINKS = [
   { label: "Visit Showroom", href: "/#showroom-footer" },
 ];
 
-const TICKER_ITEMS = [
-  `22K GOLD ₹${METAL_RATES.gold.rate_22k.toLocaleString("en-IN")}/G`,
-  `24K GOLD ₹${METAL_RATES.gold.rate_24k.toLocaleString("en-IN")}/G`,
-  `18K GOLD ₹${METAL_RATES.gold.rate_18k.toLocaleString("en-IN")}/G`,
-  `SILVER ₹${METAL_RATES.silver.rate_999.toLocaleString("en-IN")}/G`,
-  SM_SHOP_INFO.locationShort.toUpperCase(),
-  `★ ${SM_SHOP_INFO.rating}/5 JUSTDIAL VERIFIED`,
-  SM_SHOP_INFO.hours.toUpperCase(),
-];
-
 export function BhimaHeader() {
+  const { rates, products, shopInfo } = useStore();
   const { openProduct } = useCart();
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const tickerItems = [
+    `22K GOLD ₹${rates.gold22k.toLocaleString("en-IN")}/G`,
+    `24K GOLD ₹${rates.gold24k.toLocaleString("en-IN")}/G`,
+    `18K GOLD ₹${rates.gold18k.toLocaleString("en-IN")}/G`,
+    `SILVER ₹${rates.silver999.toLocaleString("en-IN")}/G`,
+    shopInfo.locationShort.toUpperCase(),
+    `★ ${shopInfo.rating}/5 JUSTDIAL VERIFIED`,
+    shopInfo.hours.toUpperCase(),
+  ];
+
+  const pricedProducts = products.map((p) => computeStoreProduct(p, rates));
   const filteredProducts = searchQuery.trim()
-    ? SM_PRODUCTS.filter((p) =>
-        `${p.name} ${p.description} ${p.categoryLabel}`
-          .toLowerCase()
-          .includes(searchQuery.trim().toLowerCase())
-      ).slice(0, 3)
-    : SM_PRODUCTS.slice(0, 3);
+    ? pricedProducts
+        .filter((p) =>
+          `${p.name} ${p.description} ${p.galleryCategoryLabel}`
+            .toLowerCase()
+            .includes(searchQuery.trim().toLowerCase())
+        )
+        .slice(0, 3)
+    : pricedProducts.slice(0, 3);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -71,7 +75,7 @@ export function BhimaHeader() {
         {/* Row 1: Live Metal Rate & Showroom Ticker */}
         <div className="w-full overflow-hidden bg-[#3A0B16] py-1.5">
           <div className="animate-bhima-marquee items-center">
-            {[...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS].map(
+            {[...tickerItems, ...tickerItems, ...tickerItems, ...tickerItems].map(
               (item, idx) => (
                 <span
                   key={`${item}-${idx}`}

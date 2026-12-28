@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import { ArrowRight, Award, Gem, ShieldCheck, Sparkles } from "lucide-react";
-import { SM_SHOP_INFO, getWhatsAppUrl } from "@/data/sm";
+import { buildWhatsAppUrl } from "@/lib/storeShared";
+import { useStore } from "@/components/sites/sm/StoreContext";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const SM_TRUST_ITEMS = [
@@ -27,6 +30,7 @@ const SM_TRUST_ITEMS = [
 ];
 
 export function CraftsmanshipAndTrust() {
+  const { shopInfo } = useStore();
   return (
     <>
       {/* Heritage Purity Banner (100% S.M. Jewellers Photography) */}
@@ -52,7 +56,7 @@ export function CraftsmanshipAndTrust() {
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
-                href={getWhatsAppUrl("Hello S.M. Jewellers, I would like to book a private bridal viewing.")}
+                href={buildWhatsAppUrl(shopInfo, `Hello ${shopInfo.name}, I would like to book a private bridal viewing.`)}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-2.5 text-[13.5px] font-semibold text-white shadow-md transition hover:bg-[#1ea952]"
@@ -84,7 +88,7 @@ export function CraftsmanshipAndTrust() {
               className="h-[78px] w-auto object-contain"
             />
             <p className="mt-3 text-[14px] font-bold tracking-[0.16em] text-[#3A0B16]">
-              {SM_SHOP_INFO.name}
+              {shopInfo.name}
             </p>
             <div className="my-2 flex items-center gap-2 w-36" aria-hidden="true">
               <span className="h-px flex-1 bg-[#C69B3A]" />
