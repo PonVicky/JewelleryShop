@@ -133,7 +133,11 @@ export function readStore(): StoreData {
   }
 
   const seeded = buildInitialSeed();
-  writeStore(seeded);
+  try {
+    writeStore(seeded);
+  } catch {
+    // Serverless environments (e.g., Vercel) have a read-only filesystem
+  }
   return seeded;
 }
 
