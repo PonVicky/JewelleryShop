@@ -1,0 +1,176 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-instrument), "Instrument Sans", system-ui, sans-serif;
+  --font-fraunces: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-libre: var(--font-libre), "Libre Baskerville", Georgia, serif;
+  --font-kaisei: var(--font-kaisei), "Kaisei HarunoUmi", Georgia, serif;
+  --font-script: var(--font-script), "Great Vibes", Georgia, cursive;
+  --font-heading: var(--font-sans);
+
+  /* S.M. Jewellers Signature Royal Burgundy & Temple Gold Palette */
+  --color-sm-burgundy: #3a0b16;
+  --color-sm-garnet: #4e1120;
+  --color-sm-gold: #c69b3a;
+  --color-sm-gold-soft: #e6d3a7;
+  --color-sm-ivory: #fbf8f3;
+  --color-sm-cream: #f4ece0;
+  --color-sm-border: #e5d8c8;
+  --color-sm-ink: #241916;
+  --color-sm-muted: #6b5b4e;
+
+  /* Compatibility aliases mapped to S.M. palette */
+  --color-bhima-maroon: #3a0b16;
+  --color-bhima-maroon-dark: #26060e;
+  --color-bhima-gold: #b8882d;
+  --color-bhima-gold-soft: #e6d3a7;
+  --color-bhima-cream: #f4ece0;
+  --color-bhima-blush: #faf5ec;
+  --color-bhima-border: #e5d8c8;
+  --color-bhima-ink: #241916;
+  --color-bhima-heading: #1c120f;
+  --color-bhima-navy: #1f1411;
+  --color-bhima-taupe: #8a7152;
+  --color-bhima-ticker: #5f4e41;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  --background: #fbf8f3;
+  --foreground: #241916;
+  --card: #ffffff;
+  --card-foreground: #241916;
+  --popover: #ffffff;
+  --popover-foreground: #241916;
+  --primary: #3a0b16;
+  --primary-foreground: #faf5ec;
+  --secondary: #f4ece0;
+  --secondary-foreground: #3a0b16;
+  --muted: #f4ece0;
+  --muted-foreground: #6b5b4e;
+  --accent: #b8882d;
+  --accent-foreground: #ffffff;
+  --destructive: #b91c1c;
+  --border: #e5d8c8;
+  --input: #e5d8c8;
+  --ring: #b8882d;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-[#FBF8F3] text-[#241916];
+  }
+}
+
+/* Marquee animation for live metal rate ticker */
+@keyframes sm-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-bhima-marquee {
+  display: flex;
+  width: max-content;
+  animation: sm-marquee 34s linear infinite;
+}
+
+.animate-bhima-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Save Now / Chit Plan subtle vertical flip */
+@keyframes sm-label-swap {
+  0%, 42% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  50%, 92% {
+    transform: translateY(-50%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+.animate-bhima-cta-swap {
+  animation: sm-label-swap 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.perspective-1600 {
+  perspective: 1600px;
+}
+
+.font-fraunces {
+  font-family: var(--font-fraunces), "Fraunces", Georgia, serif;
+}
+
+.font-libre {
+  font-family: var(--font-libre), "Libre Baskerville", Georgia, serif;
+}
+
+.font-kaisei {
+  font-family: var(--font-kaisei), "Kaisei HarunoUmi", Georgia, serif;
+}
+
+.font-script {
+  font-family: var(--font-script), "Great Vibes", Georgia, cursive;
+}
+
+@keyframes sm-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-bhima-fade-in {
+  animation: sm-fade-in 0.35s ease-out both;
+}

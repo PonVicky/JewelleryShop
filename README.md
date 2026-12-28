@@ -1,32 +1,20 @@
-# React + TypeScript + Vite
+# S.M. Jewellers — Madurai
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Modern Next.js 16 (App Router, TypeScript, Tailwind CSS v4) storefront for **S.M. Jewellers**, Munichalai Road, Lakshmipuram, Madurai.
 
-Currently, two official plugins are available:
+## Features
+- Live metal rates & showroom info marquee ticker
+- Responsive hero showcase carousel using S.M. Jewellers photography
+- **Our Collections** pill cards & **The Latest in Luxury** overlapping gallery strip
+- Dedicated **`/gallery`** route (43 curated pieces with category filters, metal filter, search, sort, grid toggle, and full-screen lightbox viewer)
+- Interactive **11-Month Gold Chit Estimator**
+- Product quick-view modal with indicative price breakdown
+- Direct **WhatsApp** enquiries throughout (`+91 99525 30272`)
+- Verified Justdial customer reviews (`4.9/5`) and embedded Madurai showroom map
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Development
+```bash
+npm install
+npm run dev      # Start dev server at http://localhost:3000
+npm run check    # Run ESLint + TypeScript check + production build
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.

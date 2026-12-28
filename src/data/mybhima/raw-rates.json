@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-28",
+  "currency": "INR",
+  "gold": {
+    "date": "2026-12-28",
+    "rate_24k": 12595,
+    "rate_22k": 11545,
+    "rate_18k": 9446,
+    "rate_14k": 7346.89,
+    "currency": "INR",
+    "source": "BOARD"
+  },
+  "silver": {
+    "date": "2026-12-28",
+    "rate_999": 160,
+    "rate_925": 160,
+    "currency": "INR",
+    "source": "BOARD"
+  },
+  "platinum": {
+    "date": "2026-12-28",
+    "rate": 5417,
+    "currency": "INR",
+    "source": "BOARD"
+  },
+  "diamond": {
+    "date": "2026-12-28",
+    "rate_vvs": 92000,
+    "currency": "INR",
+    "source": "BOARD"
+  }
+}
